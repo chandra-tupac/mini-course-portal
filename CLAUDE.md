@@ -35,10 +35,10 @@ Update this section when the layout changes.
 
 ### Site structure
 
-One page with three tabs: Lesson, Quiz and Simulator.
+One page with four tabs: Lesson, Quiz, Simulator and Game.
 
 - **Header:** course title and the light/dark theme toggle.
-- **Tabs:** Lesson (the lessons below), Quiz (8 scored questions, feedback on each answer, score at the end) and Simulator (register an aircraft).
+- **Tabs:** Lesson (the lessons below), Quiz (8 scored questions, feedback on each answer, score at the end), Simulator (register an aircraft) and Game ("Airline Start-Up": three teams clear the regulatory steps in order by answering scenario questions, with tiers, a lifeline, surprise ramp inspections and a winner at the AOC).
 - **Section menu (Lesson tab):** jumps to any lesson. On phones it collapses into a button menu.
 - **Lessons:** one section per slide (3-5). Each has the slide's content, a short key takeaway, and 2-3 quick check questions.
 - **Moving around:** students scroll top to bottom, or use the menu to jump. Quick checks give instant feedback and no score.
