@@ -96,7 +96,9 @@
         var b = el('button', '', 'Tier ' + tier + ' (+' + REWARD[tier] + ' CP)');
         b.type = 'button';
         var noBudget = team.budget < BUDGET_COST[tier];
-        b.disabled = locked || gameOver || noBudget;
+        var aocTooEasy = hub.id === 'aoc' && tier < 3;
+        b.disabled = locked || gameOver || noBudget || aocTooEasy;
+        if (aocTooEasy) b.title = 'The final audit can only be won at Tier 3';
         if (noBudget && !locked) b.title = 'Not enough budget for this tier';
         b.addEventListener('click', function () { startChallenge(hub.id, tier); });
         btns.appendChild(b);
@@ -217,7 +219,7 @@
     if (orig === q.correct) {
       team.cp += REWARD[tier];
       if (hubId === 'aoc') {
-        if (team.cp >= 70) {
+        if (tier === 3 && team.cp >= 70) {
           won = true;
           head.textContent = '🏆 AOC GRANTED! ' + team.name + ' is cleared for takeoff with ' + team.cp + ' CP.';
           log('🏆 ' + team.name + ' earned its Air Operator Certificate with ' + team.cp + ' CP!', 'pass');
