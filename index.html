@@ -16,6 +16,7 @@
     <button type="button" role="tab" id="tab-lesson" data-tab="lesson" aria-controls="panel-lesson" aria-selected="true">Lesson</button>
     <button type="button" role="tab" id="tab-quiz" data-tab="quiz" aria-controls="panel-quiz" aria-selected="false" tabindex="-1">Quiz</button>
     <button type="button" role="tab" id="tab-simulator" data-tab="simulator" aria-controls="panel-simulator" aria-selected="false" tabindex="-1">Simulator</button>
+    <button type="button" role="tab" id="tab-game" data-tab="game" aria-controls="panel-game" aria-selected="false" tabindex="-1">Game</button>
   </div>
 
   <div class="tab-panel" id="panel-lesson" role="tabpanel" aria-labelledby="tab-lesson">
@@ -818,11 +819,63 @@
     </div>
   </div>
 
+  <div class="tab-panel" id="panel-game" role="tabpanel" aria-labelledby="tab-game" hidden>
+    <div class="panel-body game-body">
+      <h2>Game: Airline Start-Up</h2>
+      <p>Three teams play in turn, passing the lessons' rules on the way to an Air Operator Certificate (AOC), the approval an airline needs before it can fly. Pick a step and a tier, answer the scenario, and earn or lose compliance points (CP).</p>
+      <details class="game-rules">
+        <summary>How to play</summary>
+        <ul>
+          <li><strong>Order matters:</strong> Registration comes first. SAR-21 needs Registration. SAR-39 needs Registration and SAR-21. SAR-147/66 needs Registration. SAR-145 needs Registration, SAR-39 and SAR-147/66. The final AOC audit needs all five seals.</li>
+          <li><strong>Tier 1</strong> (+10 / -10 CP): basic facts. <strong>Tier 2</strong> (+25 / -25 CP): operational rules; a wrong answer grounds your team for 1 turn. <strong>Tier 3</strong> (+50 / -40 CP): hard multi-rule cases; a wrong answer also grounds you.</li>
+          <li><strong>Budget:</strong> each team starts with $10M. A wrong answer costs $1M ($2M at Tier 3). A team with too little budget cannot pick a tier that costs more than it has.</li>
+          <li><strong>Lifeline:</strong> once per team, remove 2 wrong answers.</li>
+          <li><strong>Ramp inspection:</strong> a surprise question for the current team. It does not end the turn.</li>
+          <li><strong>Winning:</strong> hold all 5 seals, answer the final audit correctly, and have at least 70 CP.</li>
+        </ul>
+      </details>
+      <div class="game-controls">
+        <button type="button" id="game-ramp">Surprise ramp inspection</button>
+        <button type="button" id="game-next">End turn</button>
+        <button type="button" id="game-reset">Reset game</button>
+      </div>
+      <div class="game-grid">
+        <section aria-label="Teams"><h3>Teams</h3><div id="game-teams"></div></section>
+        <section aria-label="Board"><h3>Board</h3><div id="game-board"></div></section>
+        <section aria-label="Audit log"><h3>Audit log</h3><div id="game-log" class="g-log" aria-live="polite"></div></section>
+      </div>
+    </div>
+
+    <div class="g-overlay" id="game-modal" hidden>
+      <div class="g-modal" id="game-modal-box" role="dialog" aria-modal="true" aria-labelledby="game-question">
+        <p class="g-meta"><strong id="game-modal-hub"></strong> <span id="game-modal-tier"></span></p>
+        <p id="game-scenario" class="g-scenario"></p>
+        <p id="game-question" class="g-question"></p>
+        <ul id="game-options" class="g-options"></ul>
+        <div id="game-feedback" class="g-feedback" aria-live="polite" hidden></div>
+        <div class="g-actions">
+          <button type="button" id="game-lifeline">Use lifeline</button>
+          <button type="button" id="game-continue" hidden>Continue</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="g-overlay" id="game-win" hidden>
+      <div class="g-modal" role="dialog" aria-modal="true" aria-labelledby="game-win-title">
+        <h2 id="game-win-title">🏆 Cleared for takeoff!</h2>
+        <p id="game-win-text"></p>
+        <button type="button" id="game-again">Play again</button>
+      </div>
+    </div>
+  </div>
+
   <script src="js/theme.js"></script>
   <script src="js/lessons.js"></script>
   <script src="js/quiz.js"></script>
   <script src="js/simulator.js"></script>
   <script src="js/final-quiz.js"></script>
+  <script src="js/game-data.js"></script>
+  <script src="js/game.js"></script>
   <script src="js/tabs.js"></script>
 </body>
 </html>

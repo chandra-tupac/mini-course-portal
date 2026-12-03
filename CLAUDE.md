@@ -9,11 +9,13 @@
 
 - `index.html`: the single page; one `<section class="lesson">` per lesson
 - `css/styles.css`: styles, including the light and dark theme colors
-- `js/tabs.js`: switches between the Lesson, Quiz and Simulator tabs (URL hash)
+- `js/tabs.js`: switches between the Lesson, Quiz, Simulator and Game tabs (URL hash)
 - `js/lessons.js`: shows one lesson at a time (menu, Previous/Next, URL hash)
 - `js/final-quiz.js`: the scored 8-question quiz
 - `js/quiz.js`: quick check questions (instant feedback, no score)
 - `js/simulator.js`: the "register an aircraft" simulator lesson
+- `js/game-data.js`: the Game tab's board steps and questions
+- `js/game.js`: the "Airline Start-Up" board game (teams, turns, scoring)
 - `js/theme.js`: light/dark theme toggle
 
 Update this section when the layout changes.

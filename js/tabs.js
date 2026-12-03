@@ -1,5 +1,5 @@
-// Switches between the Lesson, Quiz and Simulator tabs on the same page.
-// The URL hash picks the tab: #quiz, #simulator, or a lesson id (e.g. #icao) for the Lesson tab.
+// Switches between the Lesson, Quiz, Simulator and Game tabs on the same page.
+// The URL hash picks the tab: #quiz, #simulator, #game, or a lesson id (e.g. #icao) for the Lesson tab.
 (function () {
   var tabs = Array.prototype.slice.call(document.querySelectorAll('[role="tab"]'));
   var lessonIds = Array.prototype.map.call(document.querySelectorAll('.lesson'), function (l) {
@@ -21,7 +21,7 @@
     if (lessonIds.indexOf(id) !== -1) {
       lastLesson = id;
     }
-    show(id === 'quiz' || id === 'simulator' ? id : 'lesson');
+    show(id === 'quiz' || id === 'simulator' || id === 'game' ? id : 'lesson');
   }
 
   function choose(name) {
